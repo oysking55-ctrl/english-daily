@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 영어회화 · Day 57</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --bg:#eef2fb; --card:#fff; --ink:#1e2a3a; --sub:#5b6b80; --line:#dbe3f0;
+    --accent:#2e5fa3; --accent-soft:#e8f0fd; --b:#059669; --b-soft:#d1fae5;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root { --bg:#0f141c; --card:#171e29; --ink:#e6ebf2; --sub:#9aa8bc; --line:#28323f;
+             --accent:#6f9bff; --accent-soft:#1c2a44; --b:#34d399; --b-soft:#123528; }
+  }
+  body { font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6; padding-bottom:70px; }
+  .header { background:linear-gradient(135deg,#1a3a6c,#2e5fa3); color:#fff;
+    padding:26px 20px 20px; text-align:center; }
+  .kicker { font-size:12px; letter-spacing:2px; opacity:.8; text-transform:uppercase; }
+  .h-title { font-size:22px; font-weight:700; margin:8px 0 2px; }
+  .h-topic-en { font-size:13px; opacity:.85; }
+  .h-emoji { font-size:42px; margin:10px 0 6px; }
+  .h-meta { font-size:12px; opacity:.8; }
+  .h-src { display:inline-block; margin-top:8px; font-size:11px; background:rgba(255,255,255,.18);
+    border-radius:20px; padding:2px 10px; }
+  .wrap { max-width:720px; margin:0 auto; padding:18px 14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px; margin-bottom:14px; box-shadow:0 1px 8px rgba(0,0,0,.06); }
+  .c-title { font-size:13px; font-weight:700; color:var(--accent); text-transform:uppercase;
+    letter-spacing:1px; margin-bottom:12px; }
+  .situation { background:var(--accent-soft); border-left:4px solid var(--accent);
+    border-radius:0 8px 8px 0; padding:12px 14px; }
+  .situation .ko { font-weight:600; }
+  .situation .en { font-size:13px; color:var(--sub); font-style:italic; }
+  .vocab-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .vocab-card { background:var(--accent-soft); border:1px solid var(--line); border-radius:10px;
+    padding:11px 10px; text-align:center; }
+  .vocab-word { font-size:15px; font-weight:700; color:var(--accent); }
+  .vocab-pron { font-size:11px; color:var(--sub); margin:4px 0; }
+  .vocab-meaning { font-size:12.5px; font-weight:600; }
+  .dialogue { display:flex; flex-direction:column; gap:11px; }
+  .bubble-row { display:flex; gap:8px; align-items:flex-start; }
+  .bubble-row.right { flex-direction:row-reverse; }
+  .avatar { width:30px; height:30px; border-radius:50%; color:#fff; font-weight:700;
+    font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .spk-a { background:var(--accent); } .spk-b { background:var(--b); }
+  .bubble-wrap { flex:1; }
+  .bubble-row.right .bubble-wrap { display:flex; justify-content:flex-end; }
+  .bubble { display:inline-block; max-width:100%; border-radius:12px; padding:9px 13px; }
+  .bubble.left { background:var(--accent-soft); border-top-left-radius:2px; }
+  .bubble.right { background:var(--b-soft); border-top-right-radius:2px; }
+  .bubble-en { font-size:14px; font-weight:600; }
+  .bubble-ko { font-size:12px; color:var(--sub); margin-top:3px; }
+  .expr { display:flex; gap:8px; flex-wrap:wrap; align-items:baseline; background:var(--accent-soft);
+    border-radius:8px; padding:9px 12px; margin-bottom:7px; }
+  .expr-en { font-weight:700; color:var(--accent); font-size:14px; }
+  .arr { color:var(--sub); } .expr-ko { font-size:13px; color:var(--sub); }
+  .tip { border-radius:10px; padding:12px 14px; margin-bottom:9px; font-size:13px; line-height:1.7; }
+  .tip.g { background:var(--b-soft); } .tip.p { background:#fff3e0; color:#7a4a12; }
+  @media (prefers-color-scheme:dark) { .tip.p { background:#3a2c15; color:#ffcf8f; } }
+  .tip b { display:block; font-size:11px; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+  .practice { display:flex; justify-content:space-between; align-items:center; gap:8px;
+    background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:8px;
+    padding:9px 12px; margin-bottom:7px; font-size:13px; font-weight:600; }
+  .say { border:0; background:transparent; cursor:pointer; font-size:13px; opacity:.55;
+    padding:2px 4px; }
+  .say:hover { opacity:1; }
+  .done-btn { display:block; width:100%; max-width:360px; margin:22px auto 0; border:0;
+    border-radius:12px; padding:15px; font-size:16px; font-weight:700; color:#fff; cursor:pointer;
+    background:linear-gradient(135deg,#1a3a6c,#2e5fa3); font-family:inherit; }
+  .done-btn.done { background:var(--b); cursor:default; }
+  .archive-link { display:block; text-align:center; margin-top:14px; font-size:13px;
+    font-weight:600; color:var(--accent); text-decoration:none; }
+  .archive-link:hover { text-decoration:underline; }
+  .foot { text-align:center; font-size:11px; color:var(--sub); margin-top:22px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="kicker">&#128218; 오늘의 영어회화</div>
+  <div class="h-title">네트워킹·명함 교환</div>
+  <div class="h-topic-en">Networking &amp; Exchanging Business Cards</div>
+  <div class="h-emoji">🤝</div>
+  <div class="h-meta">2026년 12월 18일 (Fri) &nbsp;|&nbsp; Day 57</div>
+  <div class="h-src">네이버 블로그 + Gemini · 네트워킹·명함 교환</div>
+</div>
+<div class="wrap">
+
+  <div class="card">
+    <div class="c-title">&#127919; 오늘의 상황</div>
+    <div class="situation">
+      <div class="ko">비즈니스 행사이거나 컨퍼런스에서 처음 만난 사람과 가볍게 인사를 나누고 자연스럽게 명함을 교환하는 상황</div>
+      <div class="en">Meeting someone for the first time at a business event or conference, greeting them, and naturally exchanging business cards.</div>
+    </div>
+    <p style="font-size:12px;color:var(--sub);margin-top:8px">초중급 학습자가 글로벌 행사에서 당황하지 않고 쓸 수 있는 실전 비즈니스 네트워킹 필수 표현입니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="c-title">&#128218; 오늘의 단어 (5)</div>
+    <div class="vocab-grid">
+        <div class="vocab-card">
+          <div class="vocab-word">business card
+            <button class="say" data-say="business card" title="발음 듣기">&#128266;</button>
+          </div>
+          <div class="vocab-pron">[비즈니스 카드]</div>
+          <div class="vocab-meaning">명함</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-word">catch up
+            <button class="say" data-say="catch up" title="발음 듣기">&#128266;</button>
+          </div>
+          <div class="vocab-pron">[캐치 업]</div>
+          <div class="vocab-meaning">연락을 유지하다, 밀린 이야기를 나누다</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-word">industry
+            <button class="say" data-say="industry" title="발음 듣기">&#128266;</button>
+          </div>
+          <div class="vocab-pron">[인더스트리]</div>
+          <div class="vocab-meaning">업계, 산업</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-word">drop a line
+            <button class="say" data-say="drop a line" title="발음 듣기">&#128266;</button>
+          </div>
+          <div class="vocab-pron">[드랍 어 라인]</div>
+          <div class="vocab-meaning">연락을 주다, 이메일을 보내다</div>
+        </div>
+        <div class="vocab-card">
+          <div class="vocab-word">pleasure
+            <button class="say" data-say="pleasure" title="발음 듣기">&#128266;</button>
+          </div>
+          <div class="vocab-pron">[플레저]</div>
+          <div class="vocab-meaning">기쁨, 영광</div>
+        </div></div>
+  </div>
+
+  <div class="card">
+    <div class="c-title">&#128172; 오늘의 대화</div>
+    <div class="dialogue">
+        <div class="bubble-row left">
+          <div class="avatar spk-a">A</div>
+          <div class="bubble-wrap">
+            <div class="bubble left">
+              <div class="bubble-en">Hi, I don&#x27;t think we&#x27;ve met. I&#x27;m Alex from TechCorp.
+                <button class="say" data-say="Hi, I don&#x27;t think we&#x27;ve met. I&#x27;m Alex from TechCorp." title="발음 듣기">&#128266;</button>
+              </div>
+              <div class="bubble-ko">안녕하세요, 우리 아직성 안 한 것 같네요. 저는 테크콥의 알렉스입니다.</div>
+            </div>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar spk-b">B</div>
+          <div class="bubble-wrap">
+            <div class="bubble right">
+              <div class="bubble-en">Hi Alex, nice to meet you. I&#x27;m Sarah.
+                <button class="say" data-say="Hi Alex, nice to meet you. I&#x27;m Sarah." title="발음 듣기">&#128266;</button>
+              </div>
+              <div class="bubble-ko">안녕하세요 알렉스, 만나서 반가워요. 저는 사라입니다.</div>
+            </div>
+          </div>
+        </div>
+        <div class="bubble-row left">
+          <div class="avatar spk-a">A</div>
+          <div class="bubble-wrap">
+            <div class="bubble left">
+              <div class="bubble-en">What brings you to this event today, Sarah?
+                <button class="say" data-say="What brings you to this event today, Sarah?" title="발음 듣기">&#128266;</button>
+              </div>
+              <div class="bubble-ko">사라 씨는 오늘 어떤 일로 이 행사에 오게 되셨나요?</div>
+            </div>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar spk-b">B</div>
+          <div class="bubble-wrap">
+            <div class="bubble right">
+              <div class="bubble-en">I work in the marketing industry, so I&#x27;m just looking to connect with new people.
+                <button class="say" data-say="I work in the marketing industry, so I&#x27;m just looking to connect with new people." title="발음 듣기">&#128266;</button>
+              </div>
+              <div class="bubble-ko">마케팅 업계에서 일하고 있어서, 새로운 분들과 네트워킹을 하려고 왔어요.</div>
+            </div>
+          </div>
+        </div>
+        <div class="bubble-row left">
+          <div class="avatar spk-a">A</div>
+          <div class="bubble-wrap">
+            <div class="bubble left">
+              <div class="bubble-en">Ah, that&#x27;s my field too. Here is my business card.
+                <button class="say" data-say="Ah, that&#x27;s my field too. Here is my business card." title="발음 듣기">&#128266;</button>
+              </div>
+              <div class="bubble-ko">아, 저도 그쪽 분야예요. 여기 제 명함입니다.</div>
+            </div>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar spk-b">B</div>
+          <div class="bubble-wrap">
+            <div class="bubble right">
+              <div class="bubble-en">Thank you. Let me give you mine as well.
+                <button class="say" data-say="Thank you. Let me give you mine as well." title="발음 듣기">&#128266;</button>
+              </div>
+              <div class="bubble-ko">감사합니다. 저도 제 명함을 드릴게요.</div>
+            </div>
+          </div>
+        </div>
+        <div class="bubble-row left">
+          <div class="avatar spk-a">A</div>
+          <div class="bubble-wrap">
+            <div class="bubble left">
+              <div class="bubble-en">Awesome. Let&#x27;s definitely catch up next week.
+                <button class="say" data-say="Awesome. Let&#x27;s definitely catch up next week." title="발음 듣기">&#128266;</button>
+              </div>
+              <div class="bubble-ko">좋네요. 다음 주에 꼭 연락해서 이야기 나눠요.</div>
+            </div>
+          </div>
+        </div>
+        <div class="bubble-row right">
+          <div class="avatar spk-b">B</div>
+          <div class="bubble-wrap">
+            <div class="bubble right">
+              <div class="bubble-en">Sounds great. I&#x27;ll drop you an email soon.
+                <button class="say" data-say="Sounds great. I&#x27;ll drop you an email soon." title="발음 듣기">&#128266;</button>
+              </div>
+              <div class="bubble-ko">좋습니다. 곧 이메일 드릴게요.</div>
+            </div>
+          </div>
+        </div></div>
+  </div>
+
+  <div class="card"><div class="c-title">&#11088; 핵심 표현</div><div class="expr"><span class="expr-en">"I don&#x27;t think we&#x27;ve met."</span><span class="arr">&#8594;</span><span class="expr-ko">우리 아직 안면이 없는 것 같네요. (처음 보는 사람에게 말 걸 때)</span></div><div class="expr"><span class="expr-en">"What brings you here?"</span><span class="arr">&#8594;</span><span class="expr-ko">여기는 무슨 일로 오셨나요?</span></div><div class="expr"><span class="expr-en">"Here is my business card."</span><span class="arr">&#8594;</span><span class="expr-ko">제 명함입니다.</span></div><div class="expr"><span class="expr-en">"Let&#x27;s catch up soon."</span><span class="arr">&#8594;</span><span class="expr-ko">조만간 연락(만나서 이야기)해요.</span></div></div>
+
+  <div class="card">
+    <div class="c-title">&#128161; 학습 팁</div>
+    <div class="tip g"><b>&#128221; Grammar</b>현재완료형(I don&#x27;t think we&#x27;ve met)을 사용하여 &#x27;지금까지 만난 적이 없다&#x27;는 의미를 자연스럽게 전달할 수 있습니다.</div>
+    <div class="tip p"><b>&#128266; Pronunciation</b>&#x27;Business card&#x27;를 발음할 때 &#x27;비즈니스&#x27;의 &#x27;스&#x27;와 &#x27;카드&#x27;가 자연스럽게 이어지도록 묵음 처리에 주의하세요.</div>
+  </div>
+
+  <div class="card"><div class="c-title">&#9999;&#65039; 따라 말하기</div><div class="practice"><span>&#128172; Hi, I don&#x27;t think we&#x27;ve met.</span><button class="say" data-say="Hi, I don&#x27;t think we&#x27;ve met." title="발음 듣기">&#128266;</button></div><div class="practice"><span>&#128172; Here is my business card.</span><button class="say" data-say="Here is my business card." title="발음 듣기">&#128266;</button></div><div class="practice"><span>&#128172; Let&#x27;s catch up soon.</span><button class="say" data-say="Let&#x27;s catch up soon." title="발음 듣기">&#128266;</button></div></div>
+
+  <button class="done-btn" id="doneBtn">&#9989; 오늘 학습 완료!</button>
+  <a class="archive-link" href="https://oysking55-ctrl.github.io/english-daily/list.html" target="_blank" rel="noopener">&#128218; 지난 레슨 전체 보기 &#8594;</a>
+  <div class="foot">생성: 2026-12-18 17:06 · 콘텐츠 자동 생성이라 표현이 어색할 수 있어요.<br>
+  발음 버튼은 브라우저 음성합성(TTS)을 사용합니다.</div>
+</div>
+
+<script>
+  document.querySelectorAll('.say').forEach(function(b) {
+    b.addEventListener('click', function() {
+      try {
+        var u = new SpeechSynthesisUtterance(b.getAttribute('data-say'));
+        u.lang = 'en-US'; u.rate = 0.95;
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+      } catch (e) {}
+    });
+  });
+  var key = 'lesson_done_2026-12-18';
+  var btn = document.getElementById('doneBtn');
+  function mark() { btn.textContent = '\uD83C\uDF89 오늘 학습 완료! 내일 또 만나요!'; btn.classList.add('done'); }
+  try { if (localStorage.getItem(key)) mark(); } catch (e) {}
+  btn.addEventListener('click', function() {
+    try { localStorage.setItem(key, '1'); } catch (e) {}
+    mark();
+  });
+</script>
+</body>
+</html>
